@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arithmetic Operations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+    </div>
+
+
+    <h1>Arithmetic Calculator</h1>
+
+    <form method="POST">
+
+        <input type="number" name="num1" placeholder="Enter First Number" required>
+
+        <input type="number" name="num2" placeholder="Enter Second Number" required>
+
+        <select name="operation">
+            <option value="+">Addition (+)</option>
+            <option value="-">Subtraction (-)</option>
+            <option value="x">Multiplication (×)</option>
+            <option value="%">Division (/)</option>
+        </select>
+
+        <button type="submit">Calculate</button>
+
+    </form>
+
+    {% if result != "" %}
+    <div class="result">
+        <h2>Result : {{ result }}</h2>
+
+        <h2>{{ expression }}</h2>
+
+        <h3>{{ extra }}</h3>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
